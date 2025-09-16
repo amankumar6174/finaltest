@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Issue Reporting System - Complete</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --sidebar: #2c3e50;
+            --header: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        h1, h2, h3 {
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            width: 100%;
+            text-align: center;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        /* Mobile App Styles */
+        .mobile-frame {
+            width: 360px;
+            height: 700px;
+            background-color: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            margin: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .status-bar {
+            height: 25px;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 15px;
+            align-items: center;
+            font-size: 12px;
+        }
+        
+        .header {
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background-color: #f9f9f9;
+        }
+        
+        .nav-bar {
+            height: 60px;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #ddd;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            color: #777;
+            cursor: pointer;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        .issue-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .issue-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .issue-category {
+            background-color: var(--primary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        .issue-status {
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            color: var(--warning);
+        }
+        
+        .status-in-progress {
+            color: var(--primary);
+        }
+        
+        .status-resolved {
+            color: var(--secondary);
+        }
+        
+        .status-verified {
+            color: var(--secondary);
+        }
+        
+        .issue-location {
+            font-size: 12px;
+            color: #777;
+            margin: 5px 0;
+        }
+        
+        .issue-image {
+            width: 100%;
+            height: 150px;
+            background-color: #eee;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #999;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-google {
+            background-color: #DB4437;
+            color: white;
+        }
+        
+        .btn-google:hover {
+            background-color: #c13c2f;
+        }
+        
+        .map-container {
+            height: 200px;
+            background-color: #e8f4fc;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #777;
+        }
+        
+        .tab-container {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+        
+        .tab {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: white;
+        }
+        
+        .verification-section {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .media-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .media-btn {
+            flex: 1;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 1px dashed #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        /* Web Admin Styles */
+        .admin-container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        
+        .admin-content {
+            display: flex;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-right: 20px;
+        }
+        
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 12px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar-menu li.active {
+            background-color: var(--primary);
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-stats {
+            margin-top: 50px;
+        }
+        
+        .stat-box {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #ddd;
+            border-radius: 20px;
+            margin-right: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .stat-card i {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+        
+        .primary-stat i {
+            color: var(--primary);
+        }
+        
+        .warning-stat i {
+            color: var(--warning);
+        }
+        
+        .success-stat i {
+            color: var(--secondary);
+        }
+        
+        .info-stat i {
+            color: var(--primary);
+        }
+        
+        .charts-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .chart-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .chart-placeholder {
+            height: 250px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #777;
+        }
+        
+        .map-reports {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .recent-list {
+            list-style: none;
+        }
+        
+        .recent-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-badge {
+            position: relative;
+            margin-right: 20px;
+        }
+        
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 18px;
+            height: 18px;
+            background-color: var(--danger);
+            border-radius: 50%;
+            color: white;
+            font-size: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .data-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        .data-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-new {
+            background-color: #ffeaa7;
+            color: #d35400;
+        }
+        
+        .status-pending {
+            background-color: #81ecec;
+            color: #00b894;
+        }
+        
+        .status-resolved {
+            background-color: #55efc4;
+            color: #00b894;
+        }
+        
+        .status-closed {
+            background-color: #dfe6e9;
+            color: #636e72;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .filter-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        /* System Architecture Diagram */
+        .architecture {
+            width: 100%;
+            max-width: 1000px;
+            margin: 40px 0;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .arch-row {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .arch-node {
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            margin: 0 15px;
+            min-width: 180px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .arch-node.dark {
+            background: var(--dark);
+        }
+        
+        .arch-arrow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: var(--dark);
+            margin: 10px 0;
+        }
+        
+        .arch-line {
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .arch-line-node {
+            padding: 15px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            width: 30%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        /* Development Timeline */
+        .timeline {
+            width: 100%;
+            max-width: 1000px;
+            margin: 40px 0;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-phase {
+            padding: 20px;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .timeline-phase h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-items {
+            list-style: none;
+        }
+        
+        .timeline-items li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .timeline-items li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Technology Stack */
+        .tech-stack {
+            width: 100%;
+            max-width: 1000px;
+            margin: 40px 0;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tech-category {
+            margin-bottom: 30px;
+        }
+        
+        .tech-category h3 {
+            color: var(--primary);
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .tech-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .tech-item {
+            padding: 12px 20px;
+            background: #f8f9fa;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .admin-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-reports {
+                grid-template-columns: 1fr;
+            }
+            
+            .arch-row {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .arch-node {
+                margin: 10px 0;
+            }
+        }
+
+        --primary: #3498db;
+            --secondary: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --sidebar: #2c3e50;
+            --header: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        h1, h2, h3 {
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            width: 100%;
+            text-align: center;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .admin-container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        
+        .admin-content {
+            display: flex;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-right: 20px;
+        }
+        
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 12px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar-menu li.active {
+            background-color: var(--primary);
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-stats {
+            margin-top: 50px;
+        }
+        
+        .stat-box {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #ddd;
+            border-radius: 20px;
+            margin-right: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .stat-card i {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+        
+        .primary-stat i {
+            color: var(--primary);
+        }
+        
+        .warning-stat i {
+            color: var(--warning);
+        }
+        
+        .success-stat i {
+            color: var(--secondary);
+        }
+        
+        .info-stat i {
+            color: var(--primary);
+        }
+        
+        .charts-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .chart-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .chart-placeholder {
+            height: 250px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #777;
+        }
+        
+        .map-reports {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .recent-list {
+            list-style: none;
+        }
+        
+        .recent-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-badge {
+            position: relative;
+            margin-right: 20px;
+        }
+        
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 18px;
+            height: 18px;
+            background-color: var(--danger);
+            border-radius: 50%;
+            color: white;
+            font-size: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .data-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        .data-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-new {
+            background-color: #ffeaa7;
+            color: #d35400;
+        }
+        
+        .status-pending {
+            background-color: #81ecec;
+            color: #00b894;
+        }
+        
+        .status-resolved {
+            background-color: #55efc4;
+            color: #00b894;
+        }
+        
+        .status-closed {
+            background-color: #dfe6e9;
+            color: #636e72;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .filter-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .admin-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-reports {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Crowdsourced Civic Issue Reporting and Resolution System</h1>
+    
+    <!-- System Architecture -->
+    <div class="architecture">
+        <h2 style="text-align: center; margin-bottom: 30px;">System Architecture</h2>
+        
+        <div class="arch-row">
+            <div class="arch-node">Mobile App<br>(React Native)</div>
+            <div class="arch-node">Web Admin<br>(React.js)</div>
+            <div class="arch-node">External Systems<br>(Future APIs)</div>
+        </div>
+        
+        <div class="arch-arrow">▼</div>
+        
+        <div class="arch-row">
+            <div class="arch-node dark">Backend<br>(Node.js/Express)</div>
+        </div>
+        
+        <div class="arch-arrow">▼</div>
+        
+        <div class="arch-line">
+            <div class="arch-line-node">Database<br>(PostgreSQL)</div>
+            <div class="arch-line-node">Storage<br>(AWS S3)</div>
+            <div class="arch-line-node">Notification Service</div>
+        </div>
+    </div>
+    
+    <!-- Development Timeline -->
+    <div class="timeline">
+        <h2 style="text-align: center; margin-bottom: 30px;">Development Timeline</h2>
+        
+        <div class="timeline-phase">
+            <h3>Week 1-2: Project Setup & Backend Foundation</h3>
+            <ul class="timeline-items">
+                <li>Initialize project repositories</li>
+                <li>Set up database schema</li>
+                <li>Create basic API structure</li>
+                <li>Implement authentication module</li>
+            </ul>
+        </div>
+        
+        <div class="timeline-phase">
+            <h3>Week 3-4: Core Backend Modules</h3>
+            <ul class="timeline-items">
+                <li>Develop report management API</li>
+                <li>Implement file upload service</li>
+                <li>Create notification service</li>
+                <li>Build basic routing engine</li>
+            </ul>
+        </div>
+        
+        <div class="timeline-phase">
+            <h3>Week 5-6: Mobile App Development</h3>
+            <ul class="timeline-items">
+                <li>Implement authentication screens</li>
+                <li>Create camera and location services</li>
+                <li>Build report submission flow</li>
+                <li>Develop personal dashboard</li>
+            </ul>
+        </div>
+        
+        <div class="timeline-phase">
+            <h3>Week 7-8: Web Admin Development</h3>
+            <ul class="timeline-items">
+                <li>Create admin authentication</li>
+                <li>Build dashboard with statistics</li>
+                <li>Implement issue management interface</li>
+                <li>Develop filtering and search functionality</li>
+            </ul>
+        </div>
+        
+        <div class="timeline-phase">
+            <h3>Week 9-10: Advanced Features</h3>
+            <ul class="timeline-items">
+                <li>Implement analytics module</li>
+                <li>Enhance routing engine with ML capabilities</li>
+                <li>Add push notifications</li>
+                <li>Develop reporting tools</li>
+            </ul>
+        </div>
+        
+        <div class="timeline-phase">
+            <h3>Week 11-12: Integration & Testing</h3>
+            <ul class="timeline-items">
+                <li>Integrate all modules</li>
+                <li>Perform end-to-end testing</li>
+                <li>Optimize performance</li>
+                <li>Conduct security audit</li>
+            </ul>
+        </div>
+        
+        <div class="timeline-phase">
+            <h3>Week 13: Deployment Preparation</h3>
+            <ul class="timeline-items">
+                <li>Prepare production deployment</li>
+                <li>Create documentation</li>
+                <li>Train admin users</li>
+                <li>Plan rollout strategy</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Technology Stack -->
+    <div class="tech-stack">
+        <h2 style="text-align: center; margin-bottom: 30px;">Technology Stack</h2>
+        
+        <div class="tech-category">
+            <h3>Backend</h3>
+            <div class="tech-items">
+                <div class="tech-item">Node.js</div>
+                <div class="tech-item">Express.js</div>
+                <div class="tech-item">JWT Authentication</div>
+            </div>
+        </div>
+        
+        <div class="tech-category">
+            <h3>Database</h3>
+            <div class="tech-items">
+                <div class="tech-item">PostgreSQL</div>
+                <div class="tech-item">PostGIS</div>
+            </div>
+        </div>
+        
+        <div class="tech-category">
+            <h3>File Storage</h3>
+            <div class="tech-items">
+                <div class="tech-item">AWS S3</div>
+            </div>
+        </div>
+        
+        <div class="tech-category">
+            <h3>Frontend</h3>
+            <div class="tech-items">
+                <div class="tech-item">React Native</div>
+                <div class="tech-item">React.js</div>
+                <div class="tech-item">Material-UI</div>
+                <div class="tech-item">Ant Design</div>
+            </div>
+        </div>
+        
+        <div class="tech-category">
+            <h3>Services</h3>
+            <div class="tech-items">
+                <div class="tech-item">Mapbox GL</div>
+                <div class="tech-item">Firebase Cloud Messaging</div>
+                <div class="tech-item">Chart.js</div>
+            </div>
+        </div>
+        
+        <div class="tech-category">
+            <h3>Deployment</h3>
+            <div class="tech-items">
+                <div class="tech-item">Docker</div>
+                <div class="tech-item">AWS</div>
+                <div class="tech-item">Google Cloud Platform</div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Mobile Application</h2>
+    
+    <div style="display: flex; flex-wrap: wrap; justify-content: center;">
+        <!-- Login Screen -->
+        <div class="mobile-frame">
+            <div class="status-bar">12:30 PM | 80%</div>
+            <div class="header">
+                <h2>Login</h2>
+            </div>
+            <div class="content">
+                <div style="text-align: center; margin: 30px 0;">
+                    <div style="font-size: 40px; color: var(--primary); margin-bottom: 20px;">🏛️</div>
+                    <h2>Civic Issue Reporter</h2>
+                    <p style="color: #777; margin: 10px 0 30px;">Report and track civic issues in your community</p>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" placeholder="Enter your phone number">
+                </div>
+                
+                <button class="btn-primary">Send OTP</button>
+                
+                <p style="text-align: center; margin: 15px 0; color: #777;">or</p>
+                
+                <button class="btn-primary btn-google">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+                
+                <p style="text-align: center; margin-top: 20px;">
+                    <a href="#" style="color: var(--primary); text-decoration: none;">Use Email Instead</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="mobile-frame">
+            <div class="status-bar">12:30 PM | 80%</div>
+            <div class="header">
+                <h2>Dashboard</h2>
+                <div style="font-size: 20px;">🔔</div>
+            </div>
+            <div class="content">
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <div style="width: 50px; height: 50px; background-color: #ddd; border-radius: 25px; margin-right: 15px;"></div>
+                    <div>
+                        <h3>Hello, User!</h3>
+                        <p style="color: #777;">Welcome back to Civic Reporter</p>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    [Interactive Map View]
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Reported</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">In Progress</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Resolved</div>
+                    </div>
+                </div>
+                
+                <h3 style="margin: 20px 0 10px;">Recent Issues</h3>
+                
+                <div class="issue-card">
+                    <div class="issue-header">
+                        <div class="issue-category">Pothole</div>
+                        <div class="issue-status status-in-progress">In Progress</div>
+                    </div>
+                    <h4>Large pothole on Main Street</h4>
+                    <div class="issue-location">📍 Main Street, Downtown</div>
+                    <div class="issue-image">Issue Photo</div>
+                    <p>Reported 2 days ago</p>
+                </div>
+                
+                <div class="issue-card">
+                    <div class="issue-header">
+                        <div class="issue-category">Garbage</div>
+                        <div class="issue-status status-pending">Pending</div>
+                    </div>
+                    <h4>Overflowing trash bin</h4>
+                    <div class="issue-location">📍 Central Park</div>
+                    <div class="issue-image">Issue Photo</div>
+                    <p>Reported 1 day ago</p>
+                </div>
+            </div>
+            <div class="nav-bar">
+                <div class="nav-item active">
+                    <div class="nav-icon">🏠</div>
+                    <div>Home</div>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">🗺️</div>
+                    <div>Map</div>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">➕</div>
+                    <div>Report</div>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">📋</div>
+                    <div>Issues</div>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">👤</div>
+                    <div>Profile</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Report Issue Screen -->
+        <div class="mobile-frame">
+            <div class="status-bar">12:30 PM | 80%</div>
+            <div class="header">
+                <h2>Report Issue</h2>
+            </div>
+            <div class="content">
+                <div class="media-options">
+                    <div class="media-btn">
+                        <i class="fas fa-camera" style="font-size: 24px; margin-bottom: 10px;"></i>
+                        <div>Add Photo</div>
+                    </div>
+                    <div class="media-btn">
+                        <i class="fas fa-video" style="font-size: 24px; margin-bottom: 10px;"></i>
+                        <div>Add Video</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select class="form-select">
+                        <option>Select a category</option>
+                        <option>Pothole</option>
+                        <option>Street Light</option>
+                        <option>Garbage</option>
+                        <option>Water Supply</option>
+                        <option>Sewage</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-input" placeholder="Brief issue description">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-input" placeholder="Describe the issue in detail" style="height: 100px;"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Location</label>
+                    <div style="display: flex;">
+                        <input type="text" class="form-input" placeholder="Current location" style="flex: 1;">
+                        <button style="margin-left: 10px; padding: 0 15px; background-color: #eee; border: none; border-radius: 8px;">📍</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Severity</label>
+                    <select class="form-select">
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                        <option>Critical</option>
+                    </select>
+                </div>
+                
+                <button class="btn-primary">Submit Report</button>
+            </div>
+        </div>
+        
+        <!-- Issue Details Screen -->
+        <div class="mobile-frame">
+            <div class="status-bar">12:30 PM | 80%</div>
+            <div class="header">
+                <h2>Issue Details</h2>
+            </div>
+            <div class="content">
+                <div class="issue-header">
+                    <div class="issue-category">Pothole</div>
+                    <div class="issue-status status-in-progress">In Progress</div>
+                </div>
+                
+                <h3>Large pothole on Main Street</h3>
+                <div class="issue-location">📍 Main Street, Downtown, Jharkhand</div>
+                
+                <div class="issue-image">Issue Photo</div>
+                
+                <p style="margin: 15px 0;">This pothole has been getting larger over the past week and is now causing traffic issues. Several cars have damaged tires.</p>
+                
+                <div style="background-color: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <h4 style="margin-bottom: 10px;">Progress Updates</h4>
+                    
+                    <div style="border-left: 2px solid var(--primary); padding-left: 15px; margin-left: 7px;">
+                        <div style="margin-bottom: 15px; position: relative;">
+                            <div style="position: absolute; left: -20px; top: 0; width: 10px; height: 10px; border-radius: 50%; background-color: var(--primary);"></div>
+                            <div style="font-weight: bold;">Issue assigned to Public Works Dept.</div>
+                            <div style="font-size: 12px; color: #777;">Today at 10:30 AM</div>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px; position: relative;">
+                            <div style="position: absolute; left: -20px; top: 0; width: 10px; height: 10px; border-radius: 50%; background-color: var(--primary);"></div>
+                            <div style="font-weight: bold;">Issue verified and prioritized</div>
+                            <div style="font-size: 12px; color: #777;">Yesterday at 3:45 PM</div>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px; position: relative;">
+                            <div style="position: absolute; left: -20px; top: 0; width: 10px; height: 10px; border-radius: 50%; background-color: var(--primary);"></div>
+                            <div style="font-weight: bold;">Report received and acknowledged</div>
+                            <div style="font-size: 12px; color: #777;">2 days ago at 9:15 AM</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="verification-section">
+                    <h4>Verify Resolution</h4>
+                    <p style="margin: 10px 0; font-size: 14px;">The administration has marked this issue as resolved. Please verify if the issue has been fixed.</p>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button style="flex: 1; padding: 12px; background-color: var(--secondary); color: white; border: none; border-radius: 8px; font-weight: bold;">Yes, Issue Resolved</button>
+                        <button style="flex: 1; padding: 12px; background-color: var(--danger); color: white; border: none; border-radius: 8px; font-weight: bold;">No, Still Exists</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <h2 class="section-title">Web Admin Portal</h2>
+    
+    <div class="admin-container">
+        <div class="admin-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <h2>ADMIN PANEL</h2>
+                <ul class="sidebar-menu">
+                    <li class="active"><i class="fas fa-tachometer-alt"></i> DASHBOARD</li>
+                    <li><i class="fas fa-clipboard-list"></i> REPORTS</li>
+                    <li><i class="fas fa-users"></i> USERS</li>
+                    <li><i class="fas fa-chart-line"></i> ANALYTICS</li>
+                    <li><i class="fas fa-cog"></i> SETTINGS</li>
+                    <li><i class="fas fa-sign-out-alt"></i> LOGOUT</li>
+                </ul>
+                
+                <div class="sidebar-stats">
+                    <div class="stat-box">
+                        <div class="stat-icon"><i class="fas fa-bell"></i></div>
+                        <div>
+                            <div style="font-size: 18px; font-weight: bold;">12</div>
+                            <div style="font-size: 12px;">New Reports</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <div style="font-size: 18px; font-weight: bold;">3.2h</div>
+                            <div style="font-size: 12px;">Avg. Response</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Header -->
+                <div class="admin-header">
+                    <h1>DASHBOARD</h1>
+                    
+                    <div style="display: flex; align-items: center;">
+                        <div class="notification-badge">
+                            <div class="badge">3</div>
+                            <i class="fas fa-bell" style="font-size: 20px;"></i>
+                        </div>
+                        
+                        <div class="user-info">
+                            <div class="avatar"></div>
+                            <div>
+                                <div style="font-weight: bold;">Admin User</div>
+                                <div style="font-size: 12px; color: #777;">Municipal Admin</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card primary-stat">
+                        <i class="fas fa-clipboard-list"></i>
+                        <div style="font-size: 24px; font-weight: bold;">1234</div>
+                        <div style="color: #777;">TOTAL REPORTS</div>
+                    </div>
+                    
+                    <div class="stat-card success-stat">
+                        <i class="fas fa-check-circle"></i>
+                        <div style="font-size: 24px; font-weight: bold;">856</div>
+                        <div style="color: #777;">REPORTS RESOLVED</div>
+                    </div>
+                    
+                    <div class="stat-card info-stat">
+                        <i class="fas fa-clock"></i>
+                        <div style="font-size: 24px; font-weight: bold;">3.5h</div>
+                        <div style="color: #777;">AVERAGE RESOLUTION TIME</div>
+                    </div>
+                    
+                    <div class="stat-card warning-stat">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div style="font-size: 24px; font-weight: bold;">56</div>
+                        <div style="color: #777;">NEW REPORTS TODAY</div>
+                    </div>
+                </div>
+                
+                <!-- Additional Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-file" style="color: var(--primary);"></i>
+                        <div style="font-size: 24px; font-weight: bold;">12</div>
+                        <div style="color: #777;">NEW REPORTS IN LAST 24H</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-hourglass-start" style="color: var(--warning);"></i>
+                        <div style="font-size: 24px; font-weight: bold;">327</div>
+                        <div style="color: #777;">IN PROGRESS</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-check" style="color: var(--secondary);"></i>
+                        <div style="font-size: 24px; font-weight: bold;">56</div>
+                        <div style="color: #777;">RESOLVED TODAY</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-user-clock" style="color: var(--primary);"></i>
+                        <div style="font-size: 24px; font-weight: bold;">24</div>
+                        <div style="color: #777;">PENDING VERIFICATION</div>
+                    </div>
+                </div>
+                
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <h3 style="margin-bottom: 15px;">Reports by Category</h3>
+                        <div class="chart-placeholder">
+                            [Bar Chart: Reports by Category]
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3 style="margin-bottom: 15px;">Status Distribution</h3>
+                        <div class="chart-placeholder">
+                            [Pie Chart: Status Distribution]
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Map and Recent Issues -->
+                <div class="map-reports">
+                    <div class="chart-container">
+                        <h3 style="margin-bottom: 15px;">Issue Heatmap</h3>
+                        <div class="chart-placeholder">
+                            [Interactive Map with Issue Heatmap]
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3 style="margin-bottom: 15px;">RECENT ACTIVITY</h3>
+                        
+                        <ul class="recent-list">
+                            <li class="recent-item">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div style="font-weight: bold;">Pothole on Main St</div>
+                                    <div class="issue-status status-in-progress">IN PROGRESS</div>
+                                </div>
+                                <div style="font-size: 14px; color: #777;">Reported 2 hours ago</div>
+                            </li>
+                            
+                            <li class="recent-item">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div style="font-weight: bold;">Garbage Overflow</div>
+                                    <div class="issue-status status-pending">NEW</div>
+                                </div>
+                                <div style="font-size: 14px; color: #777;">Reported 5 hours ago</div>
+                            </li>
+                            
+                            <li class="recent-item">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div style="font-weight: bold;">Street Light Out</div>
+                                    <div class="issue-status status-resolved">RESOLVED</div>
+                                </div>
+                                <div style="font-size: 14px; color: #777;">Resolved yesterday</div>
+                            </li>
+                            
+                            <li class="recent-item">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div style="font-weight: bold;">Water Leakage</div>
+                                    <div class="issue-status status-verified">VERIFIED</div>
+                                </div>
+                                <div style="font-size: 14px; color: #777;">Verified today</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <h2 class="section-title">REPORTS SECTION</h2>
+        <div class="admin-container">
+            <div class="admin-content">
+                <div class="sidebar">
+                    <h2>ADMIN PANEL</h2>
+                    <ul class="sidebar-menu">
+                        <li><i class="fas fa-tachometer-alt"></i> DASHBOARD</li>
+                        <li class="active"><i class="fas fa-clipboard-list"></i> REPORTS</li>
+                        <li><i class="fas fa-users"></i> USERS</li>
+                        <li><i class="fas fa-chart-line"></i> ANALYTICS</li>
+                        <li><i class="fas fa-cog"></i> SETTINGS</li>
+                        <li><i class="fas fa-sign-out-alt"></i> LOGOUT</li>
+                    </ul>
+                </div>
+                
+                <div class="main-content">
+                    <div class="admin-header">
+                        <h1>REPORTS MANAGEMENT</h1>
+                        <div class="user-info">
+                            <div class="notification-badge">
+                                <div class="badge">3</div>
+                                <i class="fas fa-bell" style="font-size: 20px;"></i>
+                            </div>
+                            <div class="avatar"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-section">
+                        <div class="filter-row">
+                            <div class="filter-group">
+                                <label class="filter-label">Status</label>
+                                <select class="filter-input">
+                                    <option>All Statuses</option>
+                                    <option>New</option>
+                                    <option>In Progress</option>
+                                    <option>Resolved</option>
+                                    <option>Closed</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label class="filter-label">Category</label>
+                                <select class="filter-input">
+                                    <option>All Categories</option>
+                                    <option>Potholes</option>
+                                    <option>Garbage</option>
+                                    <option>Street Lights</option>
+                                    <option>Water Issues</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label class="filter-label">Date Range</label>
+                                <input type="date" class="filter-input">
+                            </div>
+                        </div>
+                        <div class="filter-row">
+                            <div class="filter-group">
+                                <label class="filter-label">Search</label>
+                                <input type="text" class="filter-input" placeholder="Search reports...">
+                            </div>
+                            <div class="filter-group" style="display: flex; align-items: flex-end;">
+                                <button class="btn btn-primary" style="margin-right: 10px;">Apply Filters</button>
+                                <button class="btn btn-secondary">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1234</td>
+                                <td>Pothole</td>
+                                <td>Large pothole on Main Street</td>
+                                <td>Main Street, Downtown</td>
+                                <td><span class="status-badge status-new">New</span></td>
+                                <td>2023-09-16</td>
+                                <td>
+                                    <i class="fas fa-eye" style="color: var(--primary); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-edit" style="color: var(--warning); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-trash" style="color: var(--danger); cursor: pointer;"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1233</td>
+                                <td>Garbage</td>
+                                <td>Overflowing trash bin</td>
+                                <td>Central Park</td>
+                                <td><span class="status-badge status-pending">In Progress</span></td>
+                                <td>2023-09-15</td>
+                                <td>
+                                    <i class="fas fa-eye" style="color: var(--primary); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-edit" style="color: var(--warning); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-trash" style="color: var(--danger); cursor: pointer;"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1232</td>
+                                <td>Street Light</td>
+                                <td>Street light not working</td>
+                                <td>Oak Avenue</td>
+                                <td><span class="status-badge status-resolved">Resolved</span></td>
+                                <td>2023-09-14</td>
+                                <td>
+                                    <i class="fas fa-eye" style="color: var(--primary); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-edit" style="color: var(--warning); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-trash" style="color: var(--danger); cursor: pointer;"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1231</td>
+                                <td>Water Issues</td>
+                                <td>Water leakage on 5th Street</td>
+                                <td>5th Street, Westside</td>
+                                <td><span class="status-badge status-closed">Closed</span></td>
+                                <td>2023-09-10</td>
+                                <td>
+                                    <i class="fas fa-eye" style="color: var(--primary); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-edit" style="color: var(--warning); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-trash" style="color: var(--danger); cursor: pointer;"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                        <div>Showing 1 to 4 of 124 entries</div>
+                        <div style="display: flex; gap: 5px;">
+                            <button class="btn btn-secondary">Previous</button>
+                            <button class="btn btn-primary">1</button>
+                            <button class="btn btn-secondary">2</button>
+                            <button class="btn btn-secondary">3</button>
+                            <button class="btn btn-secondary">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- USERS SECTION -->
+        <h2 class="section-title">USERS SECTION</h2>
+        <div class="admin-container">
+            <div class="admin-content">
+                <div class="sidebar">
+                    <h2>ADMIN PANEL</h2>
+                    <ul class="sidebar-menu">
+                        <li><i class="fas fa-tachometer-alt"></i> DASHBOARD</li>
+                        <li><i class="fas fa-clipboard-list"></i> REPORTS</li>
+                        <li class="active"><i class="fas fa-users"></i> USERS</li>
+                        <li><i class="fas fa-chart-line"></i> ANALYTICS</li>
+                        <li><i class="fas fa-cog"></i> SETTINGS</li>
+                        <li><i class="fas fa-sign-out-alt"></i> LOGOUT</li>
+                    </ul>
+                </div>
+                
+                <div class="main-content">
+                    <div class="admin-header">
+                        <h1>USER MANAGEMENT</h1>
+                        <div class="user-info">
+                            <div class="notification-badge">
+                                <div class="badge">3</div>
+                                <i class="fas fa-bell" style="font-size: 20px;"></i>
+                            </div>
+                            <div class="avatar"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-section">
+                        <div class="filter-row">
+                            <div class="filter-group">
+                                <label class="filter-label">User Type</label>
+                                <select class="filter-input">
+                                    <option>All Users</option>
+                                    <option>Citizens</option>
+                                    <option>Department Staff</option>
+                                    <option>Administrators</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label class="filter-label">Status</label>
+                                <select class="filter-input">
+                                    <option>All Statuses</option>
+                                    <option>Active</option>
+                                    <option>Inactive</option>
+                                    <option>Suspended</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label class="filter-label">Registration Date</label>
+                                <input type="date" class="filter-input">
+                            </div>
+                        </div>
+                        <div class="filter-row">
+                            <div class="filter-group">
+                                <label class="filter-label">Search</label>
+                                <input type="text" class="filter-input" placeholder="Search users...">
+                            </div>
+                            <div class="filter-group" style="display: flex; align-items: flex-end;">
+                                <button class="btn btn-primary">Add New User</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Type</th>
+                                <th>Reports</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1001</td>
+                                <td>John Doe</td>
+                                <td>john.doe@example.com</td>
+                                <td>Citizen</td>
+                                <td>12</td>
+                                <td><span class="status-badge status-resolved">Active</span></td>
+                                <td>
+                                    <i class="fas fa-eye" style="color: var(--primary); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-edit" style="color: var(--warning); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-trash" style="color: var(--danger); cursor: pointer;"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1002</td>
+                                <td>Jane Smith</td>
+                                <td>jane.smith@muni.org</td>
+                                <td>Department Staff</td>
+                                <td>N/A</td>
+                                <td><span class="status-badge status-resolved">Active</span></td>
+                                <td>
+                                    <i class="fas fa-eye" style="color: var(--primary); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-edit" style="color: var(--warning); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-trash" style="color: var(--danger); cursor: pointer;"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1003</td>
+                                <td>Robert Johnson</td>
+                                <td>robert.j@example.com</td>
+                                <td>Citizen</td>
+                                <td>7</td>
+                                <td><span class="status-badge status-pending">Inactive</span></td>
+                                <td>
+                                    <i class="fas fa-eye" style="color: var(--primary); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-edit" style="color: var(--warning); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-trash" style="color: var(--danger); cursor: pointer;"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#1004</td>
+                                <td>Sarah Williams</td>
+                                <td>sarahw@admin.org</td>
+                                <td>Administrator</td>
+                                <td>N/A</td>
+                                <td><span class="status-badge status-resolved">Active</span></td>
+                                <td>
+                                    <i class="fas fa-eye" style="color: var(--primary); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-edit" style="color: var(--warning); margin-right: 10px; cursor: pointer;"></i>
+                                    <i class="fas fa-trash" style="color: var(--danger); cursor: pointer;"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    
+        <!-- ANALYTICS SECTION -->
+        <h2 class="section-title">ANALYTICS SECTION</h2>
+        <div class="admin-container">
+            <div class="admin-content">
+                <div class="sidebar">
+                    <h2>ADMIN PANEL</h2>
+                    <ul class="sidebar-menu">
+                        <li><i class="fas fa-tachometer-alt"></i> DASHBOARD</li>
+                        <li><i class="fas fa-clipboard-list"></i> REPORTS</li>
+                        <li><i class="fas fa-users"></i> USERS</li>
+                        <li class="active"><i class="fas fa-chart-line"></i> ANALYTICS</li>
+                        <li><i class="fas fa-cog"></i> SETTINGS</li>
+                        <li><i class="fas fa-sign-out-alt"></i> LOGOUT</li>
+                    </ul>
+                </div>
+                
+                <div class="main-content">
+                    <div class="admin-header">
+                        <h1>SYSTEM ANALYTICS</h1>
+                        <div class="user-info">
+                            <div class="notification-badge">
+                                <div class="badge">3</div>
+                                <i class="fas fa-bell" style="font-size: 20px;"></i>
+                            </div>
+                            <div class="avatar"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card primary-stat">
+                            <i class="fas fa-chart-line"></i>
+                            <div style="font-size: 24px; font-weight: bold;">1,248</div>
+                            <div style="color: #777;">Total Reports</div>
+                        </div>
+                        <div class="stat-card success-stat">
+                            <i class="fas fa-check-circle"></i>
+                            <div style="font-size: 24px; font-weight: bold;">856</div>
+                            <div style="color: #777;">Resolved Reports</div>
+                        </div>
+                        <div class="stat-card warning-stat">
+                            <i class="fas fa-clock"></i>
+                            <div style="font-size: 24px; font-weight: bold;">3.5h</div>
+                            <div style="color: #777;">Avg. Resolution Time</div>
+                        </div>
+                        <div class="stat-card info-stat">
+                            <i class="fas fa-users"></i>
+                            <div style="font-size: 24px; font-weight: bold;">2,541</div>
+                            <div style="color: #777;">Active Users</div>
+                        </div>
+                    </div>
+                    
+                    <div class="charts-row">
+                        <div class="chart-container">
+                            <h3>Reports by Category</h3>
+                            <div class="chart-placeholder">
+                                [Bar Chart: Reports by Category]
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Status Distribution</h3>
+                            <div class="chart-placeholder">
+                                [Pie Chart: Status Distribution]
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="charts-row">
+                        <div class="chart-container">
+                            <h3>Reports Over Time</h3>
+                            <div class="chart-placeholder">
+                                [Line Chart: Reports Over Time]
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Department Performance</h3>
+                            <div class="chart-placeholder">
+                                [Bar Chart: Department Performance]
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Heat Map of Issues</h3>
+                        <div class="chart-placeholder" style="height: 400px;">
+                            [Geographic Heat Map of Reported Issues]
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- SETTINGS SECTION -->
+        <h2 class="section-title">SETTINGS SECTION</h2>
+        <div class="admin-container">
+            <div class="admin-content">
+                <div class="sidebar">
+                    <h2>ADMIN PANEL</h2>
+                    <ul class="sidebar-menu">
+                        <li><i class="fas fa-tachometer-alt"></i> DASHBOARD</li>
+                        <li><i class="fas fa-clipboard-list"></i> REPORTS</li>
+                        <li><i class="fas fa-users"></i> USERS</li>
+                        <li><i class="fas fa-chart-line"></i> ANALYTICS</li>
+                        <li class="active"><i class="fas fa-cog"></i> SETTINGS</li>
+                        <li><i class="fas fa-sign-out-alt"></i> LOGOUT</li>
+                    </ul>
+                </div>
+                
+                <div class="main-content">
+                    <div class="admin-header">
+                        <h1>SYSTEM SETTINGS</h1>
+                        <div class="user-info">
+                            <div class="notification-badge">
+                                <div class="badge">3</div>
+                                <i class="fas fa-bell" style="font-size: 20px;"></i>
+                            </div>
+                            <div class="avatar"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="tabs">
+                        <div class="tab active">General Settings</div>
+                        <div class="tab">Notification Settings</div>
+                        <div class="tab">User Permissions</div>
+                        <div class="tab">System Configuration</div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>General Application Settings</h3>
+                        <div class="form-group">
+                            <label class="form-label">Application Name</label>
+                            <input type="text" class="form-control" value="Civic Issue Reporting System">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Admin Email</label>
+                            <input type="email" class="form-control" value="admin@civicissues.org">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Default Language</label>
+                            <select class="form-control">
+                                <option>English</option>
+                                <option>Hindi</option>
+                                <option>Spanish</option>
+                                <option>French</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Time Zone</label>
+                            <select class="form-control">
+                                <option>IST (India Standard Time)</option>
+                                <option>EST (Eastern Standard Time)</option>
+                                <option>PST (Pacific Standard Time)</option>
+                                <option>GMT (Greenwich Mean Time)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary">Save General Settings</button>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Report Categories Management</h3>
+                        <div class="form-group">
+                            <label class="form-label">Current Categories</label>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                <span class="status-badge status-resolved">Potholes</span>
+                                <span class="status-badge status-resolved">Garbage</span>
+                                <span class="status-badge status-resolved">Street Lights</span>
+                                <span class="status-badge status-resolved">Water Issues</span>
+                                <span class="status-badge status-resolved">Sewage</span>
+                                <span class="status-badge status-resolved">Parks</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Add New Category</label>
+                            <input type="text" class="form-control" placeholder="Enter new category name">
+                        </div>
+                        <button class="btn btn-primary">Add Category</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
